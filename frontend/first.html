@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>MediCrop</title>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MediCrop: Mobile-first plant leaf disease screening powered by TensorFlow.js directly in your browser." />
+    <title>MediCrop – Plant Disease Screening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -19,652 +21,449 @@
                         "background-light": "#0a1628",
                         "background-dark": "#050d18",
                         "surface-light": "#111c2d",
-                        "surface-dark": "#0d1520",
-                        "accent": "#7c3aed",
-                        "accent-light": "#a78bfa",
+                        "accent": "#7c3aed"
                     },
                     fontFamily: {
                         "display": ["Public Sans", "sans-serif"]
-                    },
-                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "2xl": "4rem", "full": "9999px"},
-                },
-            },
-        }
+                    }
+                }
+            }
+        };
     </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow-x: hidden;
-        }
-        
-        /* Glassmorphism effect */
-        .glass {
-            background: rgba(17, 28, 45, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        /* Button glow effect */
-        .btn-glow {
-            box-shadow: 0 0 30px rgba(0, 212, 170, 0.4), 0 0 60px rgba(0, 212, 170, 0.2);
-            transition: all 0.4s ease;
-        }
-        
-        .btn-glow:hover {
-            box-shadow: 0 0 40px rgba(0, 212, 170, 0.6), 0 0 80px rgba(0, 212, 170, 0.3);
-            transform: translateY(-3px) scale(1.02);
-        }
-        
-        .btn-glow:active {
-            transform: translateY(0) scale(0.98);
-        }
-        
-        /* Gradient text */
-        .gradient-text {
-            background: linear-gradient(135deg, #00d4aa 0%, #7c3aed 50%, #00d4aa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% 200%;
-            animation: gradient-shift 4s ease infinite;
-        }
-        
-        @keyframes gradient-shift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        
-        /* Floating animation */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        .floating {
-            animation: float 2s ease-in-out infinite;
-        }
-        
-        /* Pulse animation for stats */
-        .stat-card {
-            transition: all 0.3s ease;
-        }
-        
-        .stat-card:hover {
-            transform: scale(1.05);
-            background: rgba(0, 212, 170, 0.1);
-            border-radius: 1rem;
-        }
-        
-        /* Navigation button effects */
-        .nav-btn {
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-btn:hover {
-            transform: translateY(-5px);
-        }
-        
-        .nav-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 4px;
-            background: #00d4aa;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #00d4aa;
-        }
-        
-        /* Hero image overlay animation */
-        .hero-overlay {
-            background: linear-gradient(135deg, rgba(0, 212, 170, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
-        }
-        
-        /* Shimmer effect */
-        .shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .shimmer::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            animation: shimmer 2s infinite;
-        }
-        
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-    </style>
-  </head>
-<body class="bg-background-light font-display min-h-screen flex flex-col antialiased">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-display antialiased flex flex-col min-h-screen">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- Sidebar Overlay -->
-<div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-40 hidden transition-opacity duration-300" onclick="closeSidebar()"></div>
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/70 z-40 hidden" onclick="closeSidebar()" aria-hidden="true"></div>
 
-<!-- Sidebar -->
-<div id="sidebar" class="fixed top-0 left-0 h-full w-80 bg-background-dark z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
-    <!-- Sidebar Header -->
-    <div class="flex items-center justify-between px-6 py-6 border-b border-white/10">
-        <h3 class="gradient-text text-xl font-bold">Menu</h3>
-        <button onclick="closeSidebar()" class="w-10 h-10 rounded-full glass flex items-center justify-center text-primary hover:bg-primary/30 transition-all">
-            <span class="material-symbols-outlined">close</span>
-        </button>
-    </div>
-    
-    <!-- Sidebar Menu Items -->
-    <div class="flex-1 overflow-y-auto py-4">
-        <!-- History Button -->
-        <button onclick="showHistory()" class="w-full flex items-center gap-4 px-6 py-4 text-white hover:bg-primary/20 transition-all duration-300">
-            <span class="material-symbols-outlined text-primary text-2xl">history</span>
-            <div class="text-left">
-                <span class="font-semibold block">History</span>
-                <span class="text-xs text-gray-400">View uploaded diseases</span>
-            </div>
-            <span class="material-symbols-outlined text-gray-500 ml-auto">chevron_right</span>
-        </button>
-        
-        <!-- Account Button -->
-        <button onclick="showAccount()" class="w-full flex items-center gap-4 px-6 py-4 text-white hover:bg-primary/20 transition-all duration-300">
-            <span class="material-symbols-outlined text-primary text-2xl">account_circle</span>
-            <div class="text-left">
-                <span class="font-semibold block">Account</span>
-                <span class="text-xs text-gray-400">View profile details</span>
-            </div>
-            <span class="material-symbols-outlined text-gray-500 ml-auto">chevron_right</span>
-        </button>
-    </div>
-</div>
+    <!-- Accessible Mobile Navigation Drawer -->
+    <aside id="sidebar" role="dialog" aria-modal="true" aria-label="Mobile Navigation"
+        class="fixed top-0 left-0 h-full w-72 max-w-[85vw] bg-background-dark border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <span class="gradient-text text-xl font-extrabold">MediCrop</span>
+            <button type="button" onclick="closeSidebar()" aria-label="Close navigation menu"
+                class="touch-target rounded-full glass flex items-center justify-center text-primary hover:bg-primary/20">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
 
-<!-- History Modal -->
-<div id="historyModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-background-dark rounded-3xl w-full max-w-md max-h-[80vh] overflow-hidden flex flex-col">
-        <!-- History Header -->
-        <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
-            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2" aria-label="Mobile menu">
+            <a href="second.html"
+                class="touch-target flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/15 text-primary font-semibold hover:bg-primary/25">
+                <span class="material-symbols-outlined">document_scanner</span>
+                <span>Start Leaf Analysis</span>
+            </a>
+            <a href="#how-it-works" onclick="closeSidebar()"
+                class="touch-target flex items-center gap-3 px-4 py-3 rounded-xl text-gray-200 hover:bg-white/10">
+                <span class="material-symbols-outlined text-primary">help</span>
+                <span>How It Works</span>
+            </a>
+            <a href="#about-model" onclick="closeSidebar()"
+                class="touch-target flex items-center gap-3 px-4 py-3 rounded-xl text-gray-200 hover:bg-white/10">
+                <span class="material-symbols-outlined text-primary">neurology</span>
+                <span>About Our Model</span>
+            </a>
+            <button type="button" onclick="showHistory()"
+                class="w-full touch-target flex items-center gap-3 px-4 py-3 rounded-xl text-left text-gray-200 hover:bg-white/10">
                 <span class="material-symbols-outlined text-primary">history</span>
-                Analysis History
-            </h3>
-            <button onclick="closeHistory()" class="w-10 h-10 rounded-full glass flex items-center justify-center text-primary hover:bg-primary/30 transition-all">
-                <span class="material-symbols-outlined">close</span>
+                <span>Scan History</span>
+            </button>
+            <button type="button" onclick="showAccount()"
+                class="w-full touch-target flex items-center gap-3 px-4 py-3 rounded-xl text-left text-gray-200 hover:bg-white/10">
+                <span class="material-symbols-outlined text-primary">account_circle</span>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-white/10 text-xs text-gray-400">
+            Runs locally in your browser with TensorFlow.js.
+        </div>
+    </aside>
+
+    <!-- Sticky Responsive Header -->
+    <header class="sticky top-0 z-30 glass border-b border-white/10">
+        <div class="mc-container flex items-center justify-between py-3 gap-4">
+            <a href="first.html" class="flex items-center gap-2 touch-target" aria-label="MediCrop Home">
+                <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">eco</span>
+                <span class="gradient-text text-xl sm:text-2xl font-extrabold tracking-tight">MediCrop</span>
+            </a>
+
+            <!-- Desktop & Tablet Navigation -->
+            <nav class="hidden md:flex items-center gap-6" aria-label="Primary navigation">
+                <a href="#how-it-works" class="text-sm font-medium text-gray-200 hover:text-primary py-2">How It Works</a>
+                <a href="#about-model" class="text-sm font-medium text-gray-200 hover:text-primary py-2">About Model</a>
+                <button type="button" onclick="showHistory()" class="text-sm font-medium text-gray-200 hover:text-primary py-2">History</button>
+                <button type="button" onclick="showAccount()" class="text-sm font-medium text-gray-200 hover:text-primary py-2">Profile</button>
+                <a href="second.html"
+                    class="touch-target inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-glow text-white text-sm font-bold">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">document_scanner</span>
+                    <span>Analyze Leaf</span>
+                </a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button type="button" id="menuToggleBtn" onclick="openSidebar()"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar"
+                class="md:hidden touch-target flex items-center justify-center rounded-xl glass text-primary hover:bg-primary/20 px-3">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">menu</span>
             </button>
         </div>
-        
-        <!-- History Content -->
-        <div class="flex-1 overflow-y-auto p-6">
-            <!-- Stats Summary -->
-            <div class="glass rounded-2xl p-4 mb-6">
-                <div class="flex justify-between items-center">
-                    <div class="text-center flex-1">
-                        <span id="totalUploads" class="text-3xl font-bold text-primary">0</span>
-                        <p class="text-xs text-gray-400">Total Uploads</p>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1">
+        <!-- Hero Section (Mobile-First, Zero Clipping) -->
+        <section class="mc-hero-bg border-b border-white/10 py-8 sm:py-12 lg:py-16">
+            <div class="mc-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Left Column: Value Proposition & Primary CTA -->
+                <div class="lg:col-span-7 space-y-5 min-w-0">
+                    <span class="inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs sm:text-sm font-bold uppercase tracking-wider">
+                        <span class="material-symbols-outlined text-base" aria-hidden="true">biotech</span>
+                        In-Browser Leaf Screening
+                    </span>
+
+                    <h1 class="mc-hero-title text-white">
+                        Identify Plant Leaf Diseases <span class="gradient-text">From Your Phone</span>
+                    </h1>
+
+                    <p class="mc-lead max-w-2xl">
+                        Upload or capture a clear photo of a plant leaf. MediCrop runs a ResNet50 classifier directly in your browser using TensorFlow.js to screen for 38 plant health conditions.
+                    </p>
+
+                    <!-- Primary CTA & Secondary History Action -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                        <a href="second.html"
+                            class="touch-target inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full btn-glow text-white text-base sm:text-lg font-bold w-full sm:w-auto">
+                            <span class="material-symbols-outlined text-2xl" aria-hidden="true">document_scanner</span>
+                            <span>Start Analysis</span>
+                        </a>
+                        <button type="button" onclick="showHistory()"
+                            class="touch-target inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full glass text-gray-200 hover:text-primary text-sm sm:text-base font-semibold w-full sm:w-auto">
+                            <span class="material-symbols-outlined text-xl" aria-hidden="true">history</span>
+                            <span>View Scan History</span>
+                        </button>
                     </div>
-                    <div class="w-px h-12 bg-primary/30"></div>
-                    <div class="text-center flex-1">
-                        <span id="diseasesFound" class="text-3xl font-bold text-red-400">0</span>
-                        <p class="text-xs text-gray-400">Diseases Found</p>
-                    </div>
-                    <div class="w-px h-12 bg-primary/30"></div>
-                    <div class="text-center flex-1">
-                        <span id="healthyPlants" class="text-3xl font-bold text-green-400">0</span>
-                        <p class="text-xs text-gray-400">Healthy</p>
+                </div>
+
+                <!-- Right Column: Verified Model Metrics & Preview Card -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="relative rounded-xl overflow-hidden aspect-[16/9] bg-background-dark">
+                            <img src="leaf-disease.jpg" alt="Sample plant leaf used for disease screening"
+                                class="w-full h-full object-cover" loading="eager" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-xs">
+                                <span class="px-2.5 py-1 rounded-full bg-background-dark/80 border border-white/15 text-gray-200 font-medium">
+                                    224×224 RGB Input
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/40 text-primary font-semibold">
+                                    Runs Offline-Ready in Browser
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Verified Statistics Grid -->
+                        <div class="mc-stats-grid" aria-label="Verified model statistics">
+                            <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+                                <span class="block text-xl sm:text-2xl font-extrabold text-primary">42.0%</span>
+                                <span class="block text-xs text-gray-300 mt-0.5">Validation Accuracy</span>
+                            </div>
+                            <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+                                <span class="block text-xl sm:text-2xl font-extrabold text-primary">72</span>
+                                <span class="block text-xs text-gray-300 mt-0.5">Epochs Completed</span>
+                            </div>
+                            <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-center">
+                                <span class="block text-xl sm:text-2xl font-extrabold text-primary">38</span>
+                                <span class="block text-xs text-gray-300 mt-0.5">Supported Classes</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            
-            <!-- History List -->
-            <div id="historyList" class="space-y-4">
-                <div class="text-center text-gray-500 py-8">
-                    <span class="material-symbols-outlined text-5xl mb-2">folder_open</span>
-                    <p>No history found</p>
-                    <p class="text-sm">Start scanning to see your history</p>
+        </section>
+
+        <!-- How MediCrop Works -->
+        <section id="how-it-works" class="py-10 sm:py-14 border-b border-white/10">
+            <div class="mc-container space-y-6">
+                <div class="max-w-2xl">
+                    <h2 class="mc-section-title text-white">How MediCrop Works</h2>
+                    <p class="text-sm sm:text-base text-gray-300 mt-1">
+                        Three simple steps from leaf photo to preliminary screening.
+                    </p>
+                </div>
+
+                <div class="mc-steps-grid">
+                    <article class="glass rounded-2xl p-5 space-y-2">
+                        <div class="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold">
+                            <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">1. Upload a Leaf Photo</h3>
+                        <p class="text-sm text-gray-300">
+                            Take a clear, well-lit close-up of a single leaf or select an image from your device gallery.
+                        </p>
+                    </article>
+
+                    <article class="glass rounded-2xl p-5 space-y-2">
+                        <div class="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold">
+                            <span class="material-symbols-outlined" aria-hidden="true">memory</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">2. Browser AI Screening</h3>
+                        <p class="text-sm text-gray-300">
+                            Your browser resizes the image to 224×224 RGB and runs the TensorFlow.js ResNet50 model locally.
+                        </p>
+                    </article>
+
+                    <article class="glass rounded-2xl p-5 space-y-2">
+                        <div class="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold">
+                            <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">3. Review Confidence &amp; Next Steps</h3>
+                        <p class="text-sm text-gray-300">
+                            View the predicted class, Model Confidence score, uncertainty warnings, and care guidance.
+                        </p>
+                    </article>
                 </div>
             </div>
-            
-            <!-- Suggestions -->
-            <div class="mt-6 glass square-2xl p-4">
-                <h4 class="font-semibold text-primary mb-3 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-lg">lightbulb</span>
-                    Suggestions
-                </h4>
-                <ul id="suggestions" class="text-sm text-gray-300 space-y-2">
-                    <li class="flex items-start gap-2">
-                        <span class="text-primary">•</span>
-                        Regular scanning helps early disease detection
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-primary">•</span>
-                        Keep photos in good lighting for better accuracy
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-primary">•</span>
-                        Follow treatment recommendations promptly
-                    </li>
-                </ul>
+        </section>
+
+        <!-- About Our Model & Limitations -->
+        <section id="about-model" class="py-10 sm:py-14">
+            <div class="mc-container">
+                <div class="glass rounded-2xl p-5 sm:p-8 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-4">
+                        <div>
+                            <h2 class="mc-section-title text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary" aria-hidden="true">neurology</span>
+                                About Our Model
+                            </h2>
+                            <p class="text-sm text-gray-300 mt-1">
+                                Verified architecture, training history, and evaluation transparency.
+                            </p>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-gray-200 self-start sm:self-center">
+                            14 Crops &bull; 38 Classes
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-200">
+                        <div class="rounded-xl bg-white/5 p-4 space-y-2">
+                            <h3 class="font-bold text-primary">Architecture &amp; Preprocessing</h3>
+                            <ul class="space-y-1.5 text-gray-300">
+                                <li><strong class="text-white">Model:</strong> ResNet50 transfer learning (frozen ImageNet base + 512-unit Dense head)</li>
+                                <li><strong class="text-white">Frameworks:</strong> TensorFlow (training) &amp; TensorFlow.js (browser inference)</li>
+                                <li><strong class="text-white">Input:</strong> 224×224 RGB normalized via 1/255 pixel rescaling</li>
+                                <li><strong class="text-white">Classes:</strong> 38 classes across 14 crops (26 disease classes, 12 healthy classes)</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-xl bg-white/5 p-4 space-y-2">
+                            <h3 class="font-bold text-primary">Verified Training &amp; Validation</h3>
+                            <ul class="space-y-1.5 text-gray-300">
+                                <li><strong class="text-white">Epochs Completed:</strong> 72 epochs (0–71, resumed via checkpointing)</li>
+                                <li><strong class="text-white">Dataset Split:</strong> 70,295 training images &bull; 17,572 validation images</li>
+                                <li><strong class="text-white">Best Validation Accuracy:</strong> 42.03% (Epoch 70) &bull; Final: 41.53%</li>
+                                <li><strong class="text-white">Validation Top-5 Accuracy:</strong> 78.10% (no formal held-out test set)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-100 leading-relaxed">
+                        <strong class="text-amber-300">Important Limitations:</strong> MediCrop is a preliminary screening tool and is <strong>not</strong> a replacement for expert agricultural or plant pathology diagnosis. Single-image prediction confidence is not overall model accuracy, and accuracy may vary under poor lighting, cluttered backgrounds, or unseen crop varieties.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Responsive Footer -->
+    <footer class="border-t border-white/10 bg-background-dark/80 py-6">
+        <div class="mc-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-400">
+            <p><strong class="text-white">MediCrop</strong> &bull; Browser-based TensorFlow.js Plant Disease Screening</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="second.html" class="hover:text-primary py-1">Analyze Leaf</a>
+                <button type="button" onclick="showHistory()" class="hover:text-primary py-1">History</button>
+                <a href="#about-model" class="hover:text-primary py-1">Model Card</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- History Modal (Preserved) -->
+    <div id="historyModal" role="dialog" aria-modal="true" aria-label="Analysis History"
+        class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-background-dark border border-white/10 rounded-3xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">history</span>
+                    Analysis History
+                </h3>
+                <button type="button" onclick="closeHistory()" aria-label="Close history"
+                    class="touch-target rounded-full glass flex items-center justify-center text-primary hover:bg-primary/20">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5">
+                <div class="glass rounded-2xl p-4 mb-5">
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div>
+                            <span id="totalUploads" class="text-2xl font-bold text-primary">0</span>
+                            <p class="text-xs text-gray-400">Total Scans</p>
+                        </div>
+                        <div>
+                            <span id="diseasesFound" class="text-2xl font-bold text-red-400">0</span>
+                            <p class="text-xs text-gray-400">Diseases</p>
+                        </div>
+                        <div>
+                            <span id="healthyPlants" class="text-2xl font-bold text-green-400">0</span>
+                            <p class="text-xs text-gray-400">Healthy</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="historyList" class="space-y-3"></div>
+                <div class="mt-5 glass rounded-2xl p-4">
+                    <h4 class="font-semibold text-primary mb-2 text-sm">Suggestions</h4>
+                    <ul id="suggestions" class="text-xs sm:text-sm text-gray-300 space-y-1.5"></ul>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Account Modal -->
-<div id="accountModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-background-dark rounded-3xl w-full max-w-md max-h-[80vh] overflow-hidden flex flex-col">
-        <!-- Account Header -->
-        <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
-            <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary">account_circle</span>
-                Account Details
-            </h3>
-            <button onclick="closeAccount()" class="w-10 h-10 rounded-full glass flex items-center justify-center text-primary hover:bg-primary/30 transition-all">
-                <span class="material-symbols-outlined">close</span>
-            </button>
-        </div>
-        
-        <!-- Account Content -->
-        <div class="flex-1 overflow-y-auto p-6">
-            <!-- Profile Photo -->
-            <div class="flex flex-col items-center mb-6">
-                <div id="profilePhoto" class="w-28 h-28 rounded-2xl bg-primary/20 flex items-center justify-center overflow-hidden border-4 border-primary/30 mb-4 shadow-lg">
-                    <span class="material-symbols-outlined text-6xl text-primary">person</span>
-                </div>
-                <h4 id="holderName" class="text-xl font-bold text-white">Guest User</h4>
-                <p id="userEmail" class="text-sm text-gray-400">Not logged in</p>
+    <!-- Account Modal (Preserved) -->
+    <div id="accountModal" role="dialog" aria-modal="true" aria-label="Account Details"
+        class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-background-dark border border-white/10 rounded-3xl w-full max-w-md max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">account_circle</span>
+                    Profile
+                </h3>
+                <button type="button" onclick="closeAccount()" aria-label="Close profile"
+                    class="touch-target rounded-full glass flex items-center justify-center text-primary hover:bg-primary/20">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
             </div>
-            
-            <!-- Account Info -->
-            <div class="glass square-2xl p-4 mb-4">
-                <h4 class="font-semibold text-primary mb-3 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-lg">badge</span>
-                    Personal Details
-                </h4>
-                <div class="space-y-3">
-                    <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5">
-                        <span class="material-symbols-outlined text-primary">person</span>
-                        <div class="flex-1">
-                            <p class="text-xs text-gray-500">Full Name</p>
-                            <p id="fullName" class="text-white font-medium">Farmer User</p>
-                        </div>
+            <div class="flex-1 overflow-y-auto p-5 space-y-4">
+                <div class="flex flex-col items-center">
+                    <div id="profilePhoto" class="w-20 h-20 rounded-2xl bg-primary/20 flex items-center justify-center overflow-hidden border-2 border-primary/30 mb-3">
+                        <span class="material-symbols-outlined text-5xl text-primary">person</span>
                     </div>
-                    <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5">
-                        <span class="material-symbols-outlined text-primary">call</span>
-                        <div class="flex-1">
-                            <p class="text-xs text-gray-500">Phone Number</p>
-                            <p id="phoneNumber" class="text-white font-medium">+91 9876543210</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5">
-                        <span class="material-symbols-outlined text-primary">home</span>
-                        <div class="flex-1">
-                            <p class="text-xs text-gray-500">Address</p>
-                            <p id="userAddress" class="text-white font-medium">Village Road, Near Temple</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3 p-2 rounded-xl bg-white/5">
-                        <span class="material-symbols-outlined text-primary">location_on</span>
-                        <div class="flex-1">
-                            <p class="text-xs text-gray-500">Location</p>
-                            <p id="userLocation" class="text-white font-medium">Lucknow, Uttar Pradesh</p>
-                        </div>
-                    </div>
+                    <h4 id="holderName" class="text-lg font-bold text-white">Guest User</h4>
+                    <p id="userEmail" class="text-xs text-gray-400">Local Browser Session</p>
                 </div>
-            </div>
-            
-            <!-- Account Stats -->
-            <div class="glass square-2xl p-4 mb-4">
-                <h4 class="font-semibold text-primary mb-3 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-lg">analytics</span>
-                    Activity Stats
-                </h4>
-                <div class="space-y-3">
-                    <div class="flex justify-between items-center">
-                        <span class="text-gray-400">Member Since</span>
-                        <span id="memberSince" class="text-white font-semibold">-</span>
-                    </div>
-                    <div class="flex justify-between items-center">
+                <div class="glass rounded-2xl p-4 space-y-2 text-sm">
+                    <div class="flex justify-between">
                         <span class="text-gray-400">Total Scans</span>
                         <span id="accountTotalScans" class="text-primary font-semibold">0</span>
                     </div>
-                    <div class="flex justify-between items-center">
+                    <div class="flex justify-between">
                         <span class="text-gray-400">Last Active</span>
                         <span id="lastActive" class="text-white font-semibold">-</span>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Uploaded Photos Gallery -->
-            <div class="glass square-2xl p-4">
-                <h4 class="font-semibold text-primary mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-lg">photo_library</span>
-                    Uploaded Photos
-                </h4>
-                <div id="photoGallery" class="grid grid-cols-3 gap-2">
-                    <div class="text-center text-gray-500 col-span-3 py-6">
-                        <span class="material-symbols-outlined text-4xl mb-2">image</span>
-                        <p class="text-sm">No photos uploaded yet</p>
-                    </div>
+                <div class="glass rounded-2xl p-4">
+                    <h4 class="font-semibold text-primary mb-3 text-sm">Recent Scan Photos</h4>
+                    <div id="photoGallery" class="grid grid-cols-3 gap-2"></div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Main Container - FULL SCREEN -->
-<div class="relative flex flex-col w-full h-full min-h-screen overflow-hidden bg-background-light">
-<!-- Header Overlay -->
-<header class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 py-6 lg:px-16 lg:py-8">
-<h2 class="gradient-text text-2xl lg:text-3xl font-extrabold tracking-tight drop-shadow-md floating">MediCrop</h2>
-<button onclick="openSidebar()" class="flex items-center justify-center w-12 h-12 rounded-full glass text-primary hover:text-white hover:bg-primary/30 transition-all duration-300">
-<span class="material-symbols-outlined text-2xl">menu</span>
-</button>
-</header>
-<!-- Hero Image Section -->
-<div class="relative h-[50vh] lg:h-[60vh] w-full shrink-0">
-<!-- Background Image -->
-<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="Vibrant green corn field under sunlight" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6a62nEos_5pxb8Ft4XxnY7og9aMvMGF34i0Av6XtQul8M5--S9wBSiiFex22o5WaOfTWu3ZeX7rS-9owYNvemMBFwlFjhqLL_92H9UuD69AUMfq62fhMrzWlmmpJtrmIvY2_Ohf_LXs9pLtNCfuXdBpKH1Pa2KVJK5F2X4AcaCMD5XSDU3LBRNQaDtlkGpngFQWd1HEGH59f2SvGyCT1thXWAyTDbKrBfjcNMRQ_NEixlTISMDCcP2XoQC4V0MTVw7-oCIPw7kR0');">
-</div>
-<!-- Gradient Overlay for text readability at top -->
-<div class="absolute inset-0 bg-gradient-to-b from-background-light/90 via-background-light/30 to-transparent"></div>
-<!-- Color overlay -->
-<div class="absolute inset-0 hero-overlay"></div>
-</div>
-<!-- Content Card Section -->
-<div class="relative flex-1 -mt-16 glass rounded-t-[3rem] px-8 lg:px-16 pt-10 pb-8 flex flex-col z-10">
-<!-- Handle bar decoration -->
-<div class="w-16 h-1.5 bg-gradient-to-r from-primary to-accent rounded-full mx-auto mb-8"></div>
-<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between h-full gap-8">
-<div class="lg:max-w-2xl">
-<span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary text-sm font-bold uppercase tracking-wider mb-6 shimmer">
-<span class="material-symbols-outlined text-lg">eco</span>
-                        AI Detection
-                    </span>
-<h1 class="text-4xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight">
-                        Protect Your Crops with <span class="gradient-text">Precision</span>
-                    </h1>
-<p class="text-gray-400 text-lg lg:text-xl leading-relaxed font-normal max-w-xl">
-                        Instantly detect diseases, analyze soil health, and get treatment recommendations directly from your phone.
-                    </p>
-</div>
-<div class="mt-8 lg:mt-0 space-y-6 lg:min-w-[400px]">
-<!-- Stats / Quick Info Row -->
-<div class="flex items-center justify-between py-6 px-4 glass rounded-2xl mb-4">
-<div class="flex flex-col items-center stat-card p-3 text-center">
-<span class="text-2xl lg:text-3xl font-bold text-primary">42.0%</span>
-<span class="text-xs text-gray-400">Validation Accuracy</span>
-</div>
-<div class="w-px h-12 bg-gradient-to-b from-transparent via-primary/50 to-transparent"></div>
-<div class="flex flex-col items-center stat-card p-3 text-center">
-<span class="text-2xl lg:text-3xl font-bold text-primary">72</span>
-<span class="text-xs text-gray-400">Epochs Completed</span>
-</div>
-<div class="w-px h-12 bg-gradient-to-b from-transparent via-primary/50 to-transparent"></div>
-<div class="flex flex-col items-center stat-card p-3 text-center">
-<span class="text-2xl lg:text-3xl font-bold text-primary">38</span>
-<span class="text-xs text-gray-400">Supported Classes</span>
-</div>
-</div>
-<!-- About Our Model (Expandable Transparency Panel) -->
-<details class="glass rounded-2xl p-4 text-left border border-white/10">
-<summary class="cursor-pointer text-sm font-semibold text-primary flex items-center justify-between list-none">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-lg">neurology</span>
-                                About Our Model
-                            </span>
-<span class="material-symbols-outlined text-lg">expand_more</span>
-</summary>
-<div class="mt-3 pt-3 border-t border-white/10 text-xs text-gray-300 space-y-2 leading-relaxed">
-<p><strong class="text-white">Architecture:</strong> ResNet50 transfer learning classifier (frozen ImageNet base + 512-unit Dense head)</p>
-<p><strong class="text-white">Framework &amp; Input:</strong> TensorFlow / TensorFlow.js &bull; 224&times;224 RGB &bull; 1/255 pixel rescaling</p>
-<p><strong class="text-white">Classes:</strong> 38 plant health &amp; disease classes across 14 crops (26 diseases, 12 healthy)</p>
-<p><strong class="text-white">Training &amp; Validation:</strong> 72 completed epochs (epochs 0&ndash;71) on 70,295 training images and 17,572 validation images. Best validation accuracy: 42.03% (epoch 70); final validation accuracy: 41.53%; validation Top-5 accuracy: 78.10%. No formal held-out test set evaluation has been performed.</p>
-<p class="text-amber-300/90"><strong class="text-amber-200">Important Limitation:</strong> MediCrop assists with preliminary plant disease screening and is not a replacement for expert agricultural diagnosis. Predictions reflect model confidence, not guaranteed accuracy.</p>
-</div>
-</details>
-<!-- Primary Action -->
-<a href="second.html" class="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-16 bg-gradient-to-r from-primary to-accent btn-glow">
-<span class="relative z-10 text-white text-lg font-bold tracking-wide flex items-center gap-3">
-<span class="material-symbols-outlined text-2xl">document_scanner</span>
-                            Start Analysis
-                        </span>
-</a>
-<!-- Secondary Action / Link -->
-<div class="flex justify-center pt-2">
-<a class="text-sm font-semibold text-gray-400 hover:text-primary transition-colors duration-300 flex items-center gap-2" href="#">
-                            <span class="material-symbols-outlined text-lg">history</span>
-                            View Analysis History
-                        </a>
-</div>
-</div>
-</div>
-</div>
-<!-- Bottom Navigation Bar -->
-<div class="glass border-t border-white/10 px-8 lg:px-16 py-4 flex justify-center items-center gap-16 lg:gap-24 pb-6">
-<button class="nav-btn active flex flex-col items-center gap-1 text-primary">
-<span class="material-symbols-outlined text-2xl">home</span>
-<span class="text-xs font-semibold">Home</span>
-</button>
-<button class="nav-btn flex flex-col items-center gap-1 text-gray-500 hover:text-primary transition-all duration-300">
-<span class="material-symbols-outlined text-2xl">history</span>
-<span class="text-xs font-semibold">History</span>
-</button>
-<button class="nav-btn flex flex-col items-center gap-1 text-gray-500 hover:text-primary transition-all duration-300">
-<span class="material-symbols-outlined text-2xl">info</span>
-<span class="text-xs font-semibold">About</span>
-</button>
-<button class="nav-btn flex flex-col items-center gap-1 text-gray-500 hover:text-primary transition-all duration-300">
-<span class="material-symbols-outlined text-2xl">person</span>
-<span class="text-xs font-semibold">Profile</span>
-</button>
-</div>
-</div>
+    <script>
+        function openSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const btn = document.getElementById('menuToggleBtn');
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
 
-<script>
-// Sidebar Functions
-function openSidebar() {
-    document.getElementById('sidebar').classList.remove('-translate-x-full');
-    document.getElementById('sidebarOverlay').classList.remove('hidden');
-}
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const btn = document.getElementById('menuToggleBtn');
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
 
-function closeSidebar() {
-    document.getElementById('sidebar').classList.add('-translate-x-full');
-    document.getElementById('sidebarOverlay').classList.add('hidden');
-}
+        function showHistory() {
+            closeSidebar();
+            document.getElementById('historyModal').classList.remove('hidden');
+            loadHistory();
+        }
 
-// History Functions
-function showHistory() {
-    closeSidebar();
-    document.getElementById('historyModal').classList.remove('hidden');
-    loadHistory();
-}
+        function closeHistory() {
+            document.getElementById('historyModal').classList.add('hidden');
+        }
 
-function closeHistory() {
-    document.getElementById('historyModal').classList.add('hidden');
-}
+        function showAccount() {
+            closeSidebar();
+            document.getElementById('accountModal').classList.remove('hidden');
+            loadAccount();
+        }
 
-function loadHistory() {
-    const history = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
-    const totalUploads = history.length;
-    const diseasesFound = history.filter(item => item.hasDisease).length;
-    const healthyPlants = history.filter(item => !item.hasDisease).length;
-    
-    document.getElementById('totalUploads').textContent = totalUploads;
-    document.getElementById('diseasesFound').textContent = diseasesFound;
-    document.getElementById('healthyPlants').textContent = healthyPlants;
-    
-    const historyList = document.getElementById('historyList');
-    
-    if (history.length === 0) {
-        historyList.innerHTML = `
-            <div class="text-center text-gray-500 py-8">
-                <span class="material-symbols-outlined text-5xl mb-2">folder_open</span>
-                <p>No history found</p>
-                <p class="text-sm">Start scanning to see your history</p>
-            </div>
-        `;
-    } else {
-        historyList.innerHTML = history.map((item, index) => `
-            <div class="glass rounded-xl p-4 flex gap-4 items-center">
-                <img src="${item.image}" alt="Scan ${index + 1}" class="w-16 h-16 rounded-lg object-cover">
-                <div class="flex-1">
-                    <p class="font-semibold text-white">${item.cropName || 'Unknown Crop'}</p>
-                    <p class="text-sm ${item.hasDisease ? 'text-red-400' : 'text-green-400'}">
-                        ${item.hasDisease ? item.diseaseName : 'Healthy'}
-                    </p>
-                    <p class="text-xs text-gray-500">${item.date}</p>
-                </div>
-                <span class="material-symbols-outlined ${item.hasDisease ? 'text-red-400' : 'text-green-400'}">
-                    ${item.hasDisease ? 'warning' : 'check_circle'}
-                </span>
-            </div>
-        `).join('');
-    }
-    
-    // Update suggestions based on history
-    updateSuggestions(history);
-}
+        function closeAccount() {
+            document.getElementById('accountModal').classList.add('hidden');
+        }
 
-function updateSuggestions(history) {
-    const suggestions = document.getElementById('suggestions');
-    const diseasedCount = history.filter(item => item.hasDisease).length;
-    
-    let suggestionList = [
-        { text: 'Regular scanning helps early disease detection' },
-        { text: 'Keep photos in good lighting for better accuracy' },
-        { text: 'Follow treatment recommendations promptly' }
-    ];
-    
-    if (diseasedCount > 0) {
-        suggestionList.unshift({ text: `You have ${diseasedCount} disease(s) detected. Check treatment options!` });
-    }
-    
-    if (history.length > 5) {
-        suggestionList.push({ text: 'Great job! Keep monitoring your crops regularly.' });
-    }
-    
-    suggestions.innerHTML = suggestionList.map(s => `
-        <li class="flex items-start gap-2">
-            <span class="text-primary">•</span>
-            ${s.text}
-        </li>
-    `).join('');
-}
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeSidebar();
+                closeHistory();
+                closeAccount();
+            }
+        });
 
-// Account Functions
-function showAccount() {
-    closeSidebar();
-    document.getElementById('accountModal').classList.remove('hidden');
-    loadAccount();
-}
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
+            document.getElementById('totalUploads').textContent = history.length;
+            document.getElementById('diseasesFound').textContent = history.filter(i => i.hasDisease).length;
+            document.getElementById('healthyPlants').textContent = history.filter(i => !i.hasDisease).length;
 
-function closeAccount() {
-    document.getElementById('accountModal').classList.add('hidden');
-}
+            const historyList = document.getElementById('historyList');
+            if (history.length === 0) {
+                historyList.innerHTML = '<p class="text-center text-gray-400 py-6 text-sm">No scans recorded yet. Start an analysis to save results locally.</p>';
+            } else {
+                historyList.innerHTML = history.map((item, index) => `
+                    <div class="glass rounded-xl p-3 flex gap-3 items-center">
+                        <img src="${item.image}" alt="Scan ${index + 1}" class="w-14 h-14 rounded-lg object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-white text-sm truncate">${item.cropName || 'Unknown Crop'}</p>
+                            <p class="text-xs ${item.hasDisease ? 'text-red-400' : 'text-green-400'} truncate">
+                                ${item.hasDisease ? item.diseaseName : 'Healthy'}
+                            </p>
+                            <p class="text-[11px] text-gray-400">${item.date || ''}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
 
-function loadAccount() {
-    const account = JSON.parse(localStorage.getItem('userAccount') || '{}');
-    const history = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
-    
-    // Set holder name
-    const holderName = account.name || 'Guest User';
-    document.getElementById('holderName').textContent = holderName;
-    
-    // Set email
-    const userEmail = account.email || 'Not logged in';
-    document.getElementById('userEmail').textContent = userEmail;
-    
-    // Set profile photo
-    const profilePhoto = document.getElementById('profilePhoto');
-    if (account.photo) {
-        profilePhoto.innerHTML = `<img src="${account.photo}" alt="Profile" class="w-full h-full object-cover rounded-2xl">`;
-    } else {
-        profilePhoto.innerHTML = `<span class="material-symbols-outlined text-6xl text-primary">person</span>`;
-    }
-    
-    // Set personal details
-    document.getElementById('fullName').textContent = account.name || 'Farmer User';
-    document.getElementById('phoneNumber').textContent = account.phone || '+91 9876543210';
-    document.getElementById('userAddress').textContent = account.address || 'Village Road, Near Temple';
-    document.getElementById('userLocation').textContent = account.location || 'Lucknow, Uttar Pradesh';
-    
-    // Set member since
-    const memberSince = account.joinDate || new Date().toLocaleDateString();
-    document.getElementById('memberSince').textContent = memberSince;
-    
-    // Set total scans
-    document.getElementById('accountTotalScans').textContent = history.length;
-    
-    // Set last active
-    const lastActive = history.length > 0 ? history[history.length - 1].date : 'Never';
-    document.getElementById('lastActive').textContent = lastActive;
-    
-    // Load photo gallery
-    loadPhotoGallery(history);
-}
+            const suggestions = document.getElementById('suggestions');
+            const tips = [
+                'Capture leaves in bright, even natural light.',
+                'Center a single leaf against a simple background.',
+                'Follow up low-confidence results with an agricultural expert.'
+            ];
+            suggestions.innerHTML = tips.map(t => `<li class="flex items-start gap-2"><span class="text-primary">&bull;</span><span>${t}</span></li>`).join('');
+        }
 
-function loadPhotoGallery(history) {
-    const gallery = document.getElementById('photoGallery');
-    
-    if (history.length === 0) {
-        gallery.innerHTML = `
-            <div class="text-center text-gray-500 col-span-3 py-6">
-                <span class="material-symbols-outlined text-4xl mb-2">image</span>
-                <p class="text-sm">No photos uploaded yet</p>
-            </div>
-        `;
-    } else {
-        gallery.innerHTML = history.map((item, index) => `
-            <div class="relative aspect-square rounded-xl overflow-hidden border border-white/10">
-                <img src="${item.image}" alt="Photo ${index + 1}" class="w-full h-full object-cover">
-                <div class="absolute bottom-0 left-0 right-0 bg-black/60 p-1 text-center">
-                    <span class="text-xs ${item.hasDisease ? 'text-red-400' : 'text-green-400'}">
-                        ${item.hasDisease ? '⚠️' : '✓'}
-                    </span>
-                </div>
-            </div>
-        `).join('');
-    }
-}
-
-// Initialize demo data (remove in production)
-function initDemoData() {
-    let account = JSON.parse(localStorage.getItem('userAccount') || '{}');
-    
-    // Check if account needs to be updated with new fields
-    if (!account.name || !account.phone || !account.address || !account.location) {
-        account = {
-            name: account.name || 'Farmer User',
-            email: account.email || 'farmer@example.com',
-            phone: account.phone || '+91 9876543210',
-            address: account.address || 'Village Road, Near Temple',
-            location: account.location || 'Lucknow, Uttar Pradesh',
-            joinDate: account.joinDate || new Date().toLocaleDateString(),
-            photo: account.photo || null
-        };
-        localStorage.setItem('userAccount', JSON.stringify(account));
-    }
-}
-
-// Run on page load
-initDemoData();
-</script>
-</body></html>
+        function loadAccount() {
+            const history = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
+            document.getElementById('accountTotalScans').textContent = history.length;
+            document.getElementById('lastActive').textContent = history.length > 0 ? history[history.length - 1].date : 'Never';
+            const gallery = document.getElementById('photoGallery');
+            if (history.length === 0) {
+                gallery.innerHTML = '<p class="text-center text-gray-400 col-span-3 py-4 text-xs">No photos uploaded yet</p>';
+            } else {
+                gallery.innerHTML = history.slice(-6).map((item, idx) => `
+                    <div class="aspect-square rounded-xl overflow-hidden border border-white/10">
+                        <img src="${item.image}" alt="Uploaded leaf ${idx + 1}" class="w-full h-full object-cover">
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
+</body>
+</html>
