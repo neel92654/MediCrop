@@ -1,4 +1,10 @@
-# API Backend Requirements
+# Production API & Render Deployment Requirements (Inference Only)
 flask>=3.0.0
 flask-cors>=4.0.0
+gunicorn>=21.2.0
+tensorflow-cpu>=2.13.0,<2.16.0
+numpy>=1.23.0,<2.0.0
+Pillow>=10.0.0
+python-dotenv>=1.0.0
+groq>=0.4.0
 requests>=2.31.0

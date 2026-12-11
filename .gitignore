@@ -1,5 +1,7 @@
 # Environment variables (contains API keys)
 .env
+.env.local
+.env.*.local
 
 # Python
 __pycache__/
@@ -15,6 +17,7 @@ build/
 venv/
 .venv/
 ENV/
+env/
 
 # IDE
 .vscode/
@@ -26,18 +29,37 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Uploads
-uploads/*.jpg
-uploads/*.png
-uploads/*.jpeg
-uploads/*.bmp
+# Datasets (never upload training/validation/test datasets or archives)
+plants/
+pests/
+datasets/
+dataset/
+New Plant Diseases Dataset(Augmented)/
+train/
+valid/
+test/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
 
-# Keep uploads directory but ignore images
+# Uploads (keep directory via .gitkeep, ignore all uploaded user images)
+uploads/*
 !uploads/.gitkeep
 
-# Model files (too large for git)
+# Model binaries and checkpoints (too large for GitHub; host externally)
 *.h5
 *.keras
+*.hdf5
+*.ckpt
+*.weights.h5
+models/saved_model/
+checkpoints/
 
-# Logs
+# Training logs and temporary outputs
 *.log
+models/tensorboard_logs/
+tensorboard_logs/
+logs/

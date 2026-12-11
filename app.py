@@ -3,11 +3,12 @@ Flask API for Plant Health Detection System
 Provides REST endpoints for disease and pest prediction
 """
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import os
 import json
 import numpy as np
+import requests
 from werkzeug.utils import secure_filename
 import tensorflow as tf
 from datetime import datetime
@@ -27,7 +28,8 @@ app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend integration
 
 # Configuration
-UPLOAD_FOLDER = 'uploads'
+UPLOAD_FOLDER = os.path.join(config.BASE_DIR, 'uploads')
+FRONTEND_DIR = os.path.join(config.BASE_DIR, 'frontend')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'bmp'}
 MAX_FILE_SIZE = 16 * 1024 * 1024  # 16MB
 
@@ -60,6 +62,38 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
+def download_model_if_needed(model_path):
+    """Download model from MODEL_URL if not present locally."""
+    if os.path.exists(model_path):
+        return True
+    if not config.MODEL_URL:
+        return False
+
+    tmp_path = f"{model_path}.tmp"
+    try:
+        os.makedirs(os.path.dirname(model_path), exist_ok=True)
+        print(f"Downloading model from MODEL_URL to {model_path}...")
+        with requests.get(config.MODEL_URL, stream=True, timeout=(15, 300)) as resp:
+            resp.raise_for_status()
+            with open(tmp_path, 'wb') as f:
+                for chunk in resp.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        f.write(chunk)
+        if os.path.getsize(tmp_path) == 0:
+            raise ValueError("Downloaded model file is empty")
+        os.replace(tmp_path, model_path)
+        print("✅ Model downloaded successfully")
+        return True
+    except Exception as e:
+        print(f"❌ Failed to download model from MODEL_URL: {e}")
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+        return False
+
+
 def load_model_and_mappings():
     """Load trained model and class mappings"""
     global model, class_mapping, class_names
@@ -69,15 +103,31 @@ def load_model_and_mappings():
         model_path = config.MODEL_SAVE_PATH
         if not os.path.exists(model_path):
             # Try .keras format as fallback
-            model_path = model_path.replace('.h5', '.keras')
+            keras_path = model_path.replace('.h5', '.keras')
+            if os.path.exists(keras_path):
+                model_path = keras_path
+            else:
+                download_model_if_needed(model_path)
+
+        if not os.path.exists(model_path):
+            print(f"❌ Model file not found at: {model_path}")
+            return False
         
         print(f"Loading model from: {model_path}")
-        model = tf.keras.models.load_model(model_path)
-        print(f"✅ Model loaded successfully")
+        model = tf.keras.models.load_model(model_path, compile=False)
+        print("✅ Model loaded successfully")
         
-        # Load class mapping
+        # Load class mapping (prefer class_indices.json if output dimension matches it better)
         with open(config.CLASS_MAPPING_PATH, 'r') as f:
             class_mapping = json.load(f)
+
+        num_outputs = model.output_shape[-1] if hasattr(model, 'output_shape') and model.output_shape else None
+        if num_outputs and len(class_mapping) != num_outputs and os.path.exists(config.CLASS_INDICES_PATH):
+            with open(config.CLASS_INDICES_PATH, 'r') as f:
+                indices_mapping = json.load(f)
+            if len(indices_mapping) == num_outputs:
+                class_mapping = indices_mapping
+                print(f"ℹ️  Using class_indices.json ({len(class_mapping)} classes) to match model output shape")
         
         # Create class names list (sorted by index)
         class_names = [k for k, v in sorted(class_mapping.items(), key=lambda x: x[1])]
@@ -242,7 +292,10 @@ Only return the JSON array, nothing else."""
 
 @app.route('/', methods=['GET'])
 def home():
-    """API home page with documentation"""
+    """Serve frontend landing page for browsers, or API documentation JSON for API clients"""
+    if 'text/html' in request.headers.get('Accept', '') and os.path.exists(os.path.join(FRONTEND_DIR, 'first.html')):
+        return send_from_directory(FRONTEND_DIR, 'first.html')
+
     return jsonify({
         'service': 'Plant Health Detection API',
         'version': '1.0.0',
@@ -256,6 +309,18 @@ def home():
             'info': '/info'
         }
     })
+
+
+@app.route('/<path:filename>', methods=['GET'])
+def serve_frontend_assets(filename):
+    """Serve frontend HTML/JS/image assets when deployed as a unified service"""
+    allowed_frontend_files = {'first.html', 'second.html', 'last.html', 'load_results.js', 'leaf-disease.jpg'}
+    if filename in allowed_frontend_files and os.path.exists(os.path.join(FRONTEND_DIR, filename)):
+        return send_from_directory(FRONTEND_DIR, filename)
+    return jsonify({
+        'success': False,
+        'error': 'Endpoint not found. See / for available endpoints.'
+    }), 404
 
 
 @app.route('/health', methods=['GET'])
@@ -352,6 +417,7 @@ def predict():
             'error': f'Invalid file type. Allowed types: {", ".join(ALLOWED_EXTENSIONS)}'
         }), 400
     
+    filepath = None
     try:
         # Save uploaded file
         filename = secure_filename(file.filename)
@@ -373,9 +439,6 @@ def predict():
             ai_recommendations = get_ai_recommendations(disease_name, crop_name, confidence)
             result['recommendations'] = ai_recommendations
         
-        # Optionally delete uploaded file after prediction
-        # os.remove(filepath)
-        
         if result['success']:
             return jsonify(result), 200
         else:
@@ -386,6 +449,12 @@ def predict():
             'success': False,
             'error': f'Server error: {str(e)}'
         }), 500
+    finally:
+        if filepath and os.path.exists(filepath):
+            try:
+                os.remove(filepath)
+            except OSError:
+                pass
 
 
 # ==================== ERROR HANDLERS ====================
@@ -417,28 +486,31 @@ def internal_error(error):
     }), 500
 
 
+# Load model on module import so WSGI servers (e.g., gunicorn on Render) initialize it
+load_model_and_mappings()
+
+
 # ==================== MAIN ====================
 
 if __name__ == '__main__':
     print("\n" + "="*60)
     print("🌱 PLANT HEALTH DETECTION API")
     print("="*60)
-    
-    # Load model on startup
-    if load_model_and_mappings():
+
+    if model is not None or load_model_and_mappings():
         print("\n✅ API ready to serve predictions")
         print(f"📊 Total classes: {len(class_names)}")
         print(f"🔧 Upload folder: {UPLOAD_FOLDER}")
         print("\n" + "="*60)
         print("Starting Flask server...")
         print("="*60 + "\n")
-        
-        # Run Flask app
+
+        port = int(os.environ.get('PORT', 5000))
         app.run(
             host='0.0.0.0',  # Accessible from network
-            port=5000,
+            port=port,
             debug=False  # Set to False in production
         )
     else:
-        print("\n❌ Failed to load model. Please train the model first.")
+        print("\n❌ Failed to load model. Please provide MODEL_PATH/MODEL_URL or train locally.")
         print("   Run: python train.py")

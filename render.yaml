@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: medicrop-api
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 180 app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.6
+      - key: MODEL_PATH
+        value: models/plant_health_model.h5
+      - key: MODEL_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

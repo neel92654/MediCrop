@@ -795,8 +795,11 @@
                 const formData = new FormData();
                 formData.append('image', uploadedFile);
 
-                // Call backend API
-                const response = await fetch('http://localhost:5000/predict', {
+                // Call backend API (same-origin on Render, localhost:5000 when served separately)
+                const apiBase = (window.location.protocol === 'file:' || window.location.port === '8000')
+                    ? 'http://localhost:5000'
+                    : '';
+                const response = await fetch(`${apiBase}/predict`, {
                     method: 'POST',
                     body: formData
                 });

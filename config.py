@@ -8,19 +8,24 @@ import os
 # ==================== PATHS ====================
 # Base directory
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.dirname(BASE_DIR)
+DATA_DIR = os.getenv("MEDICROP_DATA_DIR", os.path.dirname(BASE_DIR))
 
-# Dataset paths
-PLANTS_BASE_PATH = os.path.join(DATA_DIR, "plants", "New Plant Diseases Dataset(Augmented)")
+# Dataset paths (configurable via environment variables; defaults preserve local MacBook training)
+PLANTS_BASE_PATH = os.getenv(
+    "PLANTS_DATASET_PATH",
+    os.path.join(DATA_DIR, "plants", "New Plant Diseases Dataset(Augmented)")
+)
 PLANTS_TRAIN_PATH = os.path.join(PLANTS_BASE_PATH, "train")
 PLANTS_VALID_PATH = os.path.join(PLANTS_BASE_PATH, "valid")
 
-PESTS_PATH = os.path.join(DATA_DIR, "pests")
+PESTS_PATH = os.getenv("PESTS_DATASET_PATH", os.path.join(DATA_DIR, "pests"))
 
 # Model paths
 MODELS_DIR = os.path.join(BASE_DIR, "models")
-MODEL_SAVE_PATH = os.path.join(MODELS_DIR, "plant_health_model.h5")
+MODEL_SAVE_PATH = os.getenv("MODEL_PATH", os.path.join(MODELS_DIR, "plant_health_model.h5"))
+MODEL_URL = os.getenv("MODEL_URL", "")
 CLASS_MAPPING_PATH = os.path.join(MODELS_DIR, "class_mapping.json")
+CLASS_INDICES_PATH = os.path.join(MODELS_DIR, "class_indices.json")
 TRAINING_HISTORY_PATH = os.path.join(MODELS_DIR, "training_history.csv")
 
 # ==================== MODEL HYPERPARAMETERS ====================
