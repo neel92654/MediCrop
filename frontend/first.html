@@ -408,21 +408,38 @@
 <div class="mt-8 lg:mt-0 space-y-6 lg:min-w-[400px]">
 <!-- Stats / Quick Info Row -->
 <div class="flex items-center justify-between py-6 px-4 glass rounded-2xl mb-4">
-<div class="flex flex-col items-center stat-card p-3">
-<span class="text-3xl lg:text-4xl font-bold text-primary">98%</span>
-<span class="text-sm text-gray-400">Accuracy</span>
+<div class="flex flex-col items-center stat-card p-3 text-center">
+<span class="text-2xl lg:text-3xl font-bold text-primary">42.0%</span>
+<span class="text-xs text-gray-400">Validation Accuracy</span>
 </div>
 <div class="w-px h-12 bg-gradient-to-b from-transparent via-primary/50 to-transparent"></div>
-<div class="flex flex-col items-center stat-card p-3">
-<span class="text-3xl lg:text-4xl font-bold text-primary">2s</span>
-<span class="text-sm text-gray-400">Scan Time</span>
+<div class="flex flex-col items-center stat-card p-3 text-center">
+<span class="text-2xl lg:text-3xl font-bold text-primary">72</span>
+<span class="text-xs text-gray-400">Epochs Completed</span>
 </div>
 <div class="w-px h-12 bg-gradient-to-b from-transparent via-primary/50 to-transparent"></div>
-<div class="flex flex-col items-center stat-card p-3">
-<span class="text-3xl lg:text-4xl font-bold text-primary">50+</span>
-<span class="text-sm text-gray-400">Crops</span>
+<div class="flex flex-col items-center stat-card p-3 text-center">
+<span class="text-2xl lg:text-3xl font-bold text-primary">38</span>
+<span class="text-xs text-gray-400">Supported Classes</span>
 </div>
 </div>
+<!-- About Our Model (Expandable Transparency Panel) -->
+<details class="glass rounded-2xl p-4 text-left border border-white/10">
+<summary class="cursor-pointer text-sm font-semibold text-primary flex items-center justify-between list-none">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">neurology</span>
+                                About Our Model
+                            </span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</summary>
+<div class="mt-3 pt-3 border-t border-white/10 text-xs text-gray-300 space-y-2 leading-relaxed">
+<p><strong class="text-white">Architecture:</strong> ResNet50 transfer learning classifier (frozen ImageNet base + 512-unit Dense head)</p>
+<p><strong class="text-white">Framework &amp; Input:</strong> TensorFlow / TensorFlow.js &bull; 224&times;224 RGB &bull; 1/255 pixel rescaling</p>
+<p><strong class="text-white">Classes:</strong> 38 plant health &amp; disease classes across 14 crops (26 diseases, 12 healthy)</p>
+<p><strong class="text-white">Training &amp; Validation:</strong> 72 completed epochs (epochs 0&ndash;71) on 70,295 training images and 17,572 validation images. Best validation accuracy: 42.03% (epoch 70); final validation accuracy: 41.53%; validation Top-5 accuracy: 78.10%. No formal held-out test set evaluation has been performed.</p>
+<p class="text-amber-300/90"><strong class="text-amber-200">Important Limitation:</strong> MediCrop assists with preliminary plant disease screening and is not a replacement for expert agricultural diagnosis. Predictions reflect model confidence, not guaranteed accuracy.</p>
+</div>
+</details>
 <!-- Primary Action -->
 <a href="second.html" class="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-16 bg-gradient-to-r from-primary to-accent btn-glow">
 <span class="relative z-10 text-white text-lg font-bold tracking-wide flex items-center gap-3">

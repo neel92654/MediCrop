@@ -785,6 +785,7 @@
 
             try {
                 markStepDone('step1');
+                const inferenceStart = performance.now();
 
                 const result = await window.MediCropTFJS.predictImageInBrowser(
                     uploadedImageData,
@@ -792,6 +793,7 @@
                         loadingStatus.textContent = statusMsg;
                     }
                 );
+                const measuredScanTime = `${((performance.now() - inferenceStart) / 1000).toFixed(1)}s`;
 
                 markStepDone('step2');
                 markStepDone('step3');
@@ -815,6 +817,7 @@
                     confidence: result.prediction.confidence,
                     confidencePercent: result.prediction.confidence_percent,
                     severity: result.prediction.severity,
+                    scanTime: measuredScanTime,
                     top5: result.top_5_predictions || [],
                     recommendations: result.recommendations || [],
                     timestamp: result.timestamp,

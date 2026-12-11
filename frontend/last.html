@@ -196,7 +196,7 @@
                     <div class="absolute left-1/4 top-1/4 h-16 w-16 border-2 border-primary/80 rounded-lg pulse-box">
                         <div
                             class="absolute -top-5 left-0 bg-gradient-to-r from-primary to-accent text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                            98%</div>
+                            --%</div>
                     </div>
                 </div>
 
@@ -223,22 +223,24 @@
                             <div class="h-full rounded-full bg-gradient-to-r from-orange-500 to-red-500 severity-bar">
                             </div>
                         </div>
-                        <p class="text-sm text-gray-400">Immediate intervention needed to prevent spread to healthy
-                            tissue.</p>
+                        <p id="assessmentNote" class="text-sm text-gray-400">Preliminary AI screening result. Verify with an agricultural expert before applying major treatments.</p>
+                        <div id="uncertaintyNotice" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200">
+                            <strong>Low Model Confidence:</strong> Prediction confidence is below 50%. The model is uncertain—please retake a clear, well-lit close-up photo or consult an agricultural specialist.
+                        </div>
                     </div>
                     <!-- Quick Stats -->
                     <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
                         <div class="stat-card text-center p-2">
-                            <span class="stat-value text-lg font-bold text-primary block">98%</span>
-                            <span class="text-[10px] text-gray-500">Confidence</span>
+                            <span class="stat-value text-lg font-bold text-primary block">--%</span>
+                            <span class="text-[10px] text-gray-500">Model Confidence</span>
                         </div>
                         <div class="stat-card text-center p-2">
-                            <span class="stat-value text-lg font-bold text-orange-400 block">65%</span>
+                            <span class="stat-value text-lg font-bold text-orange-400 block">--</span>
                             <span class="text-[10px] text-gray-500">Severity</span>
                         </div>
                         <div class="stat-card text-center p-2">
-                            <span class="stat-value text-lg font-bold text-blue-400 block">2.1s</span>
-                            <span class="text-[10px] text-gray-500">Scan Time</span>
+                            <span class="stat-value text-lg font-bold text-blue-400 block">--</span>
+                            <span class="text-[10px] text-gray-500">Measured Time</span>
                         </div>
                     </div>
                 </div>
@@ -353,7 +355,12 @@
     <!-- JavaScript for Download Report -->
     <script>
         document.getElementById('downloadReport').addEventListener('click', function () {
-            // Create report content
+            const raw = localStorage.getItem('currentAnalysis');
+            const data = raw ? JSON.parse(raw) : {};
+            const recs = (data.recommendations || [])
+                .map((r, i) => `${i + 1}. ${r.title}\n   ${r.description}`)
+                .join('\n\n') || 'Consult local agricultural extension services.';
+
             const reportContent = `
 ========================================
         MEDICROP ANALYSIS REPORT
@@ -365,44 +372,22 @@ Time: ${new Date().toLocaleTimeString()}
 ----------------------------------------
 DIAGNOSIS DETAILS
 ----------------------------------------
-Disease Name: Early Blight
-Scientific Name: Alternaria solani
-Confidence: 98%
-Severity Level: Moderate (65%)
-
-----------------------------------------
-CONDITION ASSESSMENT
-----------------------------------------
-Current infection rate suggests immediate 
-intervention to prevent spread to healthy tissue.
+Crop: ${data.cropName || 'Unknown'}
+Predicted Condition: ${data.diseaseName || 'Unknown'}
+Model Confidence: ${data.confidencePercent || 'N/A'} (Note: prediction confidence is not overall model accuracy)
+Severity Estimate: ${data.severity || 'N/A'}
 
 ----------------------------------------
 RECOMMENDED ACTIONS
 ----------------------------------------
 
-1. APPLY FUNGICIDE
-   Use copper-based fungicides or chlorothalonil.
-   Apply every 7-10 days for best results.
-
-2. IMPROVE AIRFLOW
-   Prune lower leaves to increase air circulation
-   and reduce humidity around the base of plants.
-
-3. REMOVE INFECTED LEAVES
-   Dispose of infected debris far from the garden.
-   Do not compost infected material.
-
-4. WATER AT BASE
-   Avoid overhead watering. Water at the base
-   to keep leaves dry and prevent spread.
+${recs}
 
 ----------------------------------------
-PREVENTION TIPS
+DISCLAIMER
 ----------------------------------------
-- Rotate crops annually
-- Use disease-resistant varieties
-- Maintain proper plant spacing
-- Apply mulch to prevent soil splash
+MediCrop provides preliminary AI screening only and is not a
+replacement for expert agricultural diagnosis.
 
 ========================================
 Report Generated by MediCrop AI

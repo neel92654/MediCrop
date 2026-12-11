@@ -48,7 +48,7 @@ window.addEventListener('DOMContentLoaded', function () {
                 severityBar.style.width = `${percent}%`;
             }
 
-            // Update confidence percentage
+            // Update confidence percentage (Model Confidence)
             const confidenceElement = document.querySelector('.stat-card:nth-child(1) .stat-value');
             if (confidenceElement && data.confidencePercent) {
                 confidenceElement.textContent = data.confidencePercent;
@@ -56,8 +56,20 @@ window.addEventListener('DOMContentLoaded', function () {
 
             // Update severity stat
             const severityStatElement = document.querySelector('.stat-card:nth-child(2) .stat-value');
-            if (severityStatElement && data.confidencePercent) {
-                severityStatElement.textContent = data.confidencePercent;
+            if (severityStatElement && data.severity) {
+                severityStatElement.textContent = data.severity;
+            }
+
+            // Update measured scan time
+            const scanTimeElement = document.querySelector('.stat-card:nth-child(3) .stat-value');
+            if (scanTimeElement) {
+                scanTimeElement.textContent = data.scanTime || '--';
+            }
+
+            // Show uncertainty notice if Model Confidence is low (< 50%)
+            const uncertaintyNotice = document.getElementById('uncertaintyNotice');
+            if (uncertaintyNotice && typeof data.confidence === 'number' && data.confidence < 0.5) {
+                uncertaintyNotice.classList.remove('hidden');
             }
 
             // Update confidence badge on image

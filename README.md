@@ -118,7 +118,20 @@ python train.py
 
 ---
 
-## 7. Known Limitations & Troubleshooting
+## 7. Model Performance & Limitations
+
+Full details are documented in [`MODEL_CARD.md`](MODEL_CARD.md). Summary of verified metrics from [`models/training_history.csv`](models/training_history.csv):
+
+- **Architecture:** ResNet50 (frozen ImageNet base) + 512-unit Dense head, `224×224` RGB (`1/255` rescale)
+- **Completed Epochs:** `72` (epochs `0`–`71`, resumed via `train_resume.py`)
+- **Dataset Size (Local Only):** `70,295` training images, `17,572` validation images across `38` classes (`14` crops)
+- **Best Validation Accuracy:** `42.03%` (epoch `70`); **Final Validation Accuracy:** `41.53%` (epoch `71`); **Validation Top-5 Accuracy:** `78.10%`
+- **Independent Test Accuracy:** Not formally evaluated (no held-out class-balanced test set)
+- **Limitations:** Prediction confidence on an individual image is not overall model accuracy. MediCrop provides preliminary screening only and is not a replacement for expert agricultural diagnosis.
+
+---
+
+## 8. Known Limitations & Troubleshooting
 
 - **First-Load Model Download (~94 MB):** The first prediction in a browser session downloads 24 shards (~94 MB) from Hugging Face Hub; subsequent predictions in the same session reuse the cached in-memory model.
 - **Network / CORS Errors:** If Hugging Face Hub is unreachable or `model.json` fails to download, the UI displays a clear error toast and never generates fake predictions.
