@@ -1,0 +1,8 @@
+# Render Static Site Blueprint ($0 / Free Tier)
+# Runs 100% of TensorFlow.js inference in the user's browser — zero server-side RAM usage.
+services:
+  - type: web
+    name: medicrop
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: frontend

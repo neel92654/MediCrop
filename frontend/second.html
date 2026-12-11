@@ -6,6 +6,9 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Upload &amp; Tips - Agricultural Health</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0/dist/tf.min.js"></script>
+    <script src="model_config.js"></script>
+    <script src="tfjs_inference.js"></script>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap"
         rel="stylesheet" />
@@ -762,78 +765,47 @@
             }, 3000);
         }
 
-        // AI Loading Animation with Real API Call
+        // AI Loading Animation with Browser-Side TensorFlow.js Inference
         async function startAIAnalysis() {
             loadingModal.classList.remove('hidden');
             loadingModal.classList.add('flex');
 
-            const statusMessages = [
-                "Initializing neural network...",
-                "Processing image data...",
-                "Analyzing leaf patterns...",
-                "Detecting anomalies...",
-                "Matching disease signatures...",
-                "Calculating severity level...",
-                "Generating recommendations...",
-                "Finalizing report..."
-            ];
+            // Reset step icons before starting
+            ['step1', 'step2', 'step3', 'step4'].forEach((id) => {
+                const el = document.getElementById(id);
+                el.classList.remove('step-complete');
+                el.querySelector('.step-icon').textContent = 'radio_button_unchecked';
+            });
 
-            let messageIndex = 0;
-            const statusInterval = setInterval(() => {
-                messageIndex = (messageIndex + 1) % statusMessages.length;
-                loadingStatus.textContent = statusMessages[messageIndex];
-            }, 500);
-
-            // Step animations
-            setTimeout(() => {
-                document.getElementById('step1').classList.add('step-complete');
-                document.getElementById('step1').querySelector('.step-icon').textContent = 'check_circle';
-            }, 500);
+            const markStepDone = (id) => {
+                const el = document.getElementById(id);
+                el.classList.add('step-complete');
+                el.querySelector('.step-icon').textContent = 'check_circle';
+            };
 
             try {
-                // Create FormData and append the image file
-                const formData = new FormData();
-                formData.append('image', uploadedFile);
+                markStepDone('step1');
 
-                // Call backend API (same-origin on Render, localhost:5000 when served separately)
-                const apiBase = (window.location.protocol === 'file:' || window.location.port === '8000')
-                    ? 'http://localhost:5000'
-                    : '';
-                const response = await fetch(`${apiBase}/predict`, {
-                    method: 'POST',
-                    body: formData
-                });
+                const result = await window.MediCropTFJS.predictImageInBrowser(
+                    uploadedImageData,
+                    (statusMsg) => {
+                        loadingStatus.textContent = statusMsg;
+                    }
+                );
 
-                setTimeout(() => {
-                    document.getElementById('step2').classList.add('step-complete');
-                    document.getElementById('step2').querySelector('.step-icon').textContent = 'check_circle';
-                }, 1000);
-
-                if (!response.ok) {
-                    throw new Error(`API Error: ${response.status}`);
-                }
-
-                const result = await response.json();
-                console.log('API Response:', result); // DEBUG LOG
-
-                setTimeout(() => {
-                    document.getElementById('step3').classList.add('step-complete');
-                    document.getElementById('step3').querySelector('.step-icon').textContent = 'check_circle';
-                }, 1500);
+                markStepDone('step2');
+                markStepDone('step3');
 
                 // Parse disease name (remove underscores and clean up)
-                console.log('Parsing disease name from:', result.prediction); // DEBUG LOG
                 const rawClass = result.prediction.raw_class || result.prediction.class;
                 const diseaseParts = rawClass.split('___');
                 const cropName = diseaseParts[0] || 'Unknown';
                 const diseaseName = diseaseParts[1] ? diseaseParts[1].replace(/_/g, ' ') : 'Unknown Disease';
 
-                console.log('Parsed:', { cropName, diseaseName }); // DEBUG LOG
-
                 // Check if healthy
                 const isHealthy = diseaseName.toLowerCase().includes('healthy');
 
-                // Create history entry with real API data
+                // Create history entry with real browser inference data
                 const historyEntry = {
                     id: Date.now(),
                     image: uploadedImageData,
@@ -844,7 +816,7 @@
                     confidencePercent: result.prediction.confidence_percent,
                     severity: result.prediction.severity,
                     top5: result.top_5_predictions || [],
-                    recommendations: result.recommendations || [],  // AI-generated recommendations
+                    recommendations: result.recommendations || [],
                     timestamp: result.timestamp,
                     date: new Date().toLocaleDateString('en-IN', {
                         day: '2-digit',
@@ -855,13 +827,8 @@
                     })
                 };
 
-                console.log('History Entry:', historyEntry); // DEBUG LOG
-
-                setTimeout(() => {
-                    document.getElementById('step4').classList.add('step-complete');
-                    document.getElementById('step4').querySelector('.step-icon').textContent = 'check_circle';
-                    loadingStatus.textContent = "Analysis complete!";
-                }, 2000);
+                markStepDone('step4');
+                loadingStatus.textContent = "Analysis complete!";
 
                 // Get existing history or create new array
                 const history = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
@@ -873,19 +840,16 @@
 
                 // Redirect after analysis
                 setTimeout(() => {
-                    clearInterval(statusInterval);
                     window.location.href = 'last.html';
-                }, 3000);
+                }, 800);
 
             } catch (error) {
-                console.error('API Error:', error);
-                clearInterval(statusInterval);
+                console.error('Browser Inference Error:', error);
                 loadingModal.classList.add('hidden');
                 loadingModal.classList.remove('flex');
 
-                // Show error message
                 const errorToastSpan = errorToast.querySelector('span:last-child');
-                errorToastSpan.textContent = 'Failed to analyze image. Please make sure the backend is running!';
+                errorToastSpan.textContent = error.message || 'Failed to analyze image in browser. Please try again.';
                 showError();
             }
         }
